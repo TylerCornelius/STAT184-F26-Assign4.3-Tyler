@@ -1,0 +1,4 @@
+There is one file in the data folder.
+This is a csv file containing data of the U.S. Active Duty Personnel.
+The data shows personnel counts by branch, sex, and pay grade.
+This file is imported into the code in the armedforcesfull R file.
