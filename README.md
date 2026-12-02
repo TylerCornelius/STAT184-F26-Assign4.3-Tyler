@@ -1,2 +1,17 @@
-# STAT184-HW-Template
- STAT184 Github Day 1 HW Template
+## Introduction
+This repository contains the data cleaning and wrangling performed on the Armed Forces Data. The original dataset was a frequency table of active duty personnel counts sorted by branch, sex, and pay grade. This table was transformed into a data frame where each case was a group of soldiers and another data frame where each case was an individual soldier. It was also joined with another dataset containing the rank name for each pay grade.
+## Implementation
+First, the datasets were both imported into R: the frequency table from a csv file and the rank data from a website. The first step of cleaning the data was the rename the column names to be descriptive. Later on, I had an issue when needing to separate branch and sex into different columns, as the columns were originally named in the format of ArmyF. So, I had to go back and change the column names to be in the format of Army_F so I could use `separate_wider_delim` to separate at the underscore. Next, the rows that weren't important to the final data frame, like total rows, were removed. Then, `pivot_longer` was used to transform the columns containing personnel counts for each combination of branch and sex into rows. This allowed each case to be a group of soldiers. Some other smaller cleaning tasks were implemented afterwards, like separating branch and sex into individual columns and making sure they were numbers. After this, the rank data needed to be cleaned. Like with the previous dataset, columns were renamed, some rows were removed, and columns that represented the ranks of each branch were transformed into cases. A column for sex was also added. Since rank names are the same for each sex, `uncount` was able to be used to duplicate each case. Then, the two clean data frames were joined using `inner_join` so that ranks were shown with their respective pay grades. In the resulting data frame, each case was a group of soldiers. To create the data frame where each case was an individual soldier, `uncount` was used again to duplicate each case by the value stored in Personnel. I ran into an error here, as `uncount` was causing an error due to NA values. So `drop_na` was added just before `uncount`. This caused each case to represent an individual soldier.
+## Conclusion
+Below is a short section of the resulting data frame where each case is a group of soldiers.
+
+<img width="873" height="548" alt="image" src="https://github.com/user-attachments/assets/4d2f866d-74c8-4c06-a0ab-144071944e05" />
+
+Below is a short section of the second data frame where each case is an individual soldier.
+
+<img width="806" height="495" alt="image" src="https://github.com/user-attachments/assets/bbc5eb75-f4c4-42a2-ae34-9bb27528f06e" />
+
+I learned a lot in this assignment. Working with two datasets and needing to clean them and make sure they match up to where they can be joined was important to learn, as often times data from multiple sources will be analyzed together. It was also useful to have to go back to earlier lines of code that worked before, but caused issues later in the process, like I described with the variable names. This was good to practice solving an issue like that where I had to go back and figure out what I could do to allow the column to be separated into columns for branch and sex. Finally, I learned how to scrape data from a website, as the rank data wasn't in a csv or similar file. I had to use functions from rvest to be able to read the html and access the specific part of the website I needed.
+
+## Contact
+For further information or questions, you can contact me at tac6001@psu.edu.
